@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Справа №004 — Graphic Designer (Middle)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EEE1;
+    --white:#FFFDF8;
+    --ink:#231C14;
+    --ink-soft:#5C5343;
+    --navy:#16233A;
+    --navy-2:#22345286;
+    --navy-solid:#223452;
+    --mustard:#D9A441;
+    --mustard-dark:#B9812A;
+    --sage:#5E7D63;
+    --sage-soft:#E4EBDF;
+    --line:#D8CBB0;
+    --shadow: 0 14px 34px -18px rgba(22,35,58,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+  }
+  ::selection{background:var(--mustard); color:var(--navy);}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--mustard-dark);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px; background:var(--mustard-dark);
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ===== Top folder-tab nav ===== */
+  header.filebar{
+    background:var(--navy);
+    color:var(--white);
+    padding:14px 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    border-bottom:3px solid var(--mustard);
+  }
+  .filebar .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    background:rgba(255,255,255,0.08);
+    padding:6px 12px;
+    border-radius:3px;
+    border:1px solid rgba(255,255,255,0.16);
+  }
+  .filebar .status{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#CFE0D2;
+  }
+  .filebar .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:#7FBF8B;
+    box-shadow:0 0 0 3px rgba(127,191,139,0.25);
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:78px 6vw 64px;
+    background:
+      radial-gradient(700px 320px at 88% -10%, rgba(217,164,65,0.16), transparent 60%),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 56px);
+    max-width:16ch;
+    margin:18px 0 20px;
+    line-height:1.06;
+  }
+  .hero p.lead{
+    max-width:56ch;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+  .stat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    margin-top:46px;
+    border-top:1px solid var(--line);
+  }
+  .stat{
+    flex:1 1 160px;
+    padding:22px 26px;
+    border-right:1px solid var(--line);
+  }
+  .stat:first-child{padding-left:0;}
+  .stat:last-child{border-right:none; padding-right:0;}
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:32px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .stat .label{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-top:2px;
+  }
+
+  section{
+    padding:64px 6vw;
+    border-bottom:1px solid var(--line);
+  }
+  section > .eyebrow{margin-bottom:14px;}
+  section > h2{
+    font-size:clamp(24px,3vw,32px);
+    margin-bottom:8px;
+  }
+  section > .subhead{
+    color:var(--ink-soft);
+    max-width:60ch;
+    margin-bottom:36px;
+    font-size:15.5px;
+  }
+
+  /* ===== Intake form (Заявка) ===== */
+  .intake{
+    background:var(--white);
+    border:1px dashed var(--ink-soft);
+    border-radius:2px;
+    padding:34px 34px 30px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .intake::before{
+    content:"ЗАЯВКУ ПРИЙНЯТО";
+    position:absolute;
+    top:26px; right:34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--sage);
+    border:1px solid var(--sage);
+    padding:4px 10px;
+    border-radius:20px;
+    transform:rotate(3deg);
+  }
+  .intake-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px 28px;
+    margin-bottom:26px;
+  }
+  .field .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .field .v{font-size:15px; color:var(--ink); font-weight:500;}
+  .intake-note{
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    margin-top:6px;
+  }
+  .intake-note .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .intake-note p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:16.5px;
+    color:#3A3020;
+    line-height:1.6;
+    max-width:75ch;
+  }
+
+  /* ===== Vacancy posting ===== */
+  .vacancy-card{
+    background:var(--navy);
+    color:#EDE7D8;
+    border-radius:6px;
+    padding:40px 40px 36px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .vacancy-card::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(500px 220px at 100% 0%, rgba(217,164,65,0.18), transparent 60%);
+    pointer-events:none;
+  }
+  .vacancy-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:14px;
+    margin-bottom:22px;
+  }
+  .v-badge{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    background:var(--mustard);
+    color:var(--navy);
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:600;
+  }
+  .vacancy-card h3{
+    color:#FBF7EC;
+    font-size:clamp(24px,2.6vw,30px);
+    margin:14px 0 6px;
+  }
+  .vacancy-meta{
+    display:flex; flex-wrap:wrap; gap:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:#C9BFA6;
+    margin-bottom:26px;
+  }
+  .vacancy-meta span{display:flex; align-items:center; gap:6px;}
+  .vacancy-body{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:34px;
+  }
+  .vacancy-body h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--mustard);
+    margin-bottom:10px;
+  }
+  .vacancy-body ul{
+    list-style:none;
+    display:flex; flex-direction:column; gap:9px;
+    font-size:14.5px;
+    color:#DED7C4;
+  }
+  .vacancy-body ul li{position:relative; padding-left:16px;}
+  .vacancy-body ul li::before{
+    content:"—";
+    position:absolute; left:0; color:var(--mustard);
+  }
+  .vacancy-body p{font-size:14.5px; color:#DED7C4; margin-bottom:16px;}
+  .vacancy-intro{
+    font-size:15px;
+    color:#DED7C4;
+    max-width:78ch;
+    margin-bottom:30px;
+    padding-bottom:26px;
+    border-bottom:1px solid rgba(255,255,255,0.14);
+  }
+  .vacancy-extra{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:34px;
+    margin-top:30px;
+    padding-top:28px;
+    border-top:1px solid rgba(255,255,255,0.14);
+  }
+  .offer-box{
+    margin-top:18px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:6px;
+    padding:16px 18px;
+    font-size:14px;
+    color:#EDE7D8;
+  }
+  .offer-box .k{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--mustard); letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px;}
+  .offer-box ul{list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; color:#DED7C4; margin-top:6px;}
+  .offer-box ul li{position:relative; padding-left:16px;}
+  .offer-box ul li::before{content:"—"; position:absolute; left:0; color:var(--mustard);}
+
+  /* ===== Candidates carousel ===== */
+  .carousel-wrap{
+    background:linear-gradient(180deg, #E7DCC0, #DACBA3);
+    border-radius:10px;
+    padding:36px 0 30px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.08), inset 0 -2px 10px rgba(0,0,0,0.06);
+  }
+  .carousel-controls{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0 34px 24px;
+  }
+  .carousel-controls .count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--navy);
+    letter-spacing:.05em;
+  }
+  .arrows{display:flex; gap:10px;}
+  .arrow-btn{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1.5px solid var(--navy);
+    background:var(--white);
+    color:var(--navy);
+    font-size:16px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .arrow-btn:hover{background:var(--navy); color:var(--white); transform:translateY(-1px);}
+  .arrow-btn:active{transform:translateY(0);}
+
+  .carousel{
+    display:flex;
+    gap:22px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:6px 34px 22px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--navy) transparent;
+  }
+  .carousel::-webkit-scrollbar{height:6px;}
+  .carousel::-webkit-scrollbar-thumb{background:var(--navy-solid); border-radius:4px;}
+
+  .candidate-card{
+    scroll-snap-align:start;
+    flex:0 0 min(340px, 84vw);
+    background:var(--white);
+    border-radius:4px 4px 10px 10px;
+    box-shadow:var(--shadow);
+    position:relative;
+    padding:34px 24px 24px;
+    display:flex;
+    flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .candidate-card:hover{transform:translateY(-5px); box-shadow:0 20px 40px -16px rgba(22,35,58,0.45);}
+  .candidate-card:nth-child(even){transform:rotate(-0.4deg);}
+  .candidate-card:nth-child(odd){transform:rotate(0.4deg);}
+  .candidate-card:hover{transform:translateY(-5px) rotate(0deg);}
+
+  .file-tab{
+    position:absolute;
+    top:-13px; left:22px;
+    background:var(--navy-solid);
+    color:#F2ECDC;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    padding:5px 12px 6px;
+    border-radius:3px 3px 0 0;
+  }
+  .candidate-card:nth-child(even) .file-tab{left:auto; right:22px; background:var(--mustard-dark); color:#241804;}
+
+  .card-top{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:18px;
+  }
+  .avatar{
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--sage-soft);
+    color:var(--sage);
+    border:1.5px solid var(--sage);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:18px;
+    flex-shrink:0;
+  }
+  .card-name{font-family:'Fraunces', serif; font-weight:600; font-size:18px; color:var(--navy);}
+  .card-role{font-size:13px; color:var(--ink-soft); margin-top:2px;}
+
+  .source-row{
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:16px;
+  }
+  .source-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:20px;
+    font-weight:600;
+  }
+  .source-djinni{background:#DEE9E0; color:#3E6B49;}
+  .source-linkedin{background:#DCE6F2; color:#1D4C86;}
+  .match{
+    margin-left:auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--mustard-dark);
+    font-weight:600;
+  }
+
+  .skills{
+    display:flex; flex-wrap:wrap; gap:6px;
+    margin-bottom:18px;
+  }
+  .skill-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+    padding:4px 9px;
+    border-radius:4px;
+  }
+
+  .why{
+    background:var(--sage-soft);
+    border-left:3px solid var(--sage);
+    padding:12px 14px;
+    border-radius:0 4px 4px 0;
+    font-size:13.5px;
+    color:#3A4E3E;
+    margin-bottom:16px;
+    flex-grow:1;
+  }
+  .why .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--sage);
+    margin-bottom:5px;
+    display:block;
+  }
+
+  .card-footer{
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line);
+    padding-top:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+  .stage{
+    display:flex; align-items:center; gap:6px;
+  }
+  .stage .dot{width:6px; height:6px; border-radius:50%; background:var(--mustard);}
+
+  .dots{
+    display:flex; justify-content:center; gap:7px;
+    margin-top:6px;
+  }
+  .dots span{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--line);
+    border:1px solid var(--navy-solid);
+    opacity:.5;
+  }
+  .dots span.active{background:var(--navy); opacity:1; width:16px; border-radius:4px;}
+
+  footer{
+    padding:36px 6vw 46px;
+    text-align:center;
+  }
+  footer p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+  }
+
+  /* ===== Outreach message ===== */
+  .message-card{
+    background:var(--white);
+    border-radius:4px 16px 16px 16px;
+    padding:28px 32px 30px;
+    box-shadow:var(--shadow);
+    max-width:640px;
+    position:relative;
+  }
+  .message-card::before{
+    content:"";
+    position:absolute;
+    left:-1px; top:52px;
+    width:16px; height:16px;
+    background:var(--white);
+    clip-path:polygon(0 0, 100% 50%, 0 100%);
+    transform:translateX(-100%);
+  }
+  .message-top{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .message-top .avatar{
+    background:var(--mustard); color:var(--navy); border-color:var(--mustard-dark);
+  }
+  .message-channel{
+    margin-left:auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .message-body{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--ink);
+    white-space:pre-line;
+  }
+  .message-meta{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  @media (max-width: 860px){
+    .intake-grid{grid-template-columns:repeat(2,1fr);}
+    .vacancy-body{grid-template-columns:1fr;}
+    .vacancy-extra{grid-template-columns:1fr;}
+  }
+  @media (max-width: 560px){
+    .intake-grid{grid-template-columns:1fr 1fr;}
+    section{padding:48px 5vw;}
+    .hero{padding:56px 5vw 48px;}
+  }
+
+  /* ===== Sourcing Strategy ===== */
+  .kw-cloud{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px;}
+  .kw-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:5px 12px;
+    border-radius:3px;
+    letter-spacing:.04em;
+  }
+  .kw-chip-role{background:rgba(22,35,58,0.09); color:var(--navy); border:1px solid rgba(22,35,58,0.18);}
+  .kw-chip-tool{background:rgba(94,125,99,0.12); color:var(--sage); border:1px solid rgba(94,125,99,0.25);}
+  .kw-chip-brand{background:rgba(217,164,65,0.13); color:var(--mustard-dark); border:1px solid rgba(217,164,65,0.3);}
+
+  .platform-grid-s{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:28px;}
+  @media(max-width:640px){.platform-grid-s{grid-template-columns:1fr;}}
+  .platform-card-s{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px;
+    box-shadow:0 4px 16px -8px rgba(22,35,58,0.14);
+  }
+  .platform-logo-s{
+    width:42px; height:42px;
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; font-weight:700; color:white;
+    margin-bottom:12px;
+  }
+  .platform-name-s{font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:var(--navy); margin-bottom:4px;}
+  .platform-url-s{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin-bottom:14px;}
+  .platform-tips{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .platform-tips li{font-size:13.5px; color:var(--ink-soft); position:relative; padding-left:20px; line-height:1.5;}
+  .platform-tips li::before{content:"→"; color:var(--mustard-dark); position:absolute; left:0; top:0;}
+
+  .bool-wrap{
+    background:var(--navy);
+    border-radius:6px;
+    padding:24px 28px;
+    box-shadow:var(--shadow);
+  }
+  .bool-label-s{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--mustard);
+    margin-bottom:14px;
+  }
+  .bool-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:#A9B1D6;
+    line-height:1.9;
+    overflow-x:auto;
+  }
+  .bool-code .bop{color:#BB9AF7; font-weight:700;}
+  .bool-code .bstr{color:#9ECE6A;}
+  .bool-code .bcmt{color:#565F89; font-style:italic;}
+  .bool-code .bkw{color:#7AA2F7;}
+
+  /* ===== Intake Meeting / Interview structure ===== */
+  .interview-script{
+    background:var(--sage-soft);
+    border-left:3px solid var(--sage);
+    padding:18px 22px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:28px;
+  }
+  .interview-script .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--sage);
+    margin-bottom:8px;
+    display:block;
+  }
+  .interview-script p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:16px;
+    color:#3A4E3E;
+    line-height:1.7;
+    max-width:80ch;
+  }
+  .phase-block{
+    border-left:3px solid;
+    padding:14px 18px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:12px;
+  }
+  .phase-title-s{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .phase-timing{
+    font-size:10.5px;
+    padding:2px 8px;
+    border-radius:20px;
+    font-weight:600;
+  }
+  .phase-q{list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .phase-q li{display:flex; align-items:flex-start; gap:8px; font-size:14px; color:var(--ink);}
+  .phase-q li::before{content:"→"; flex-shrink:0; color:var(--ink-soft);}
+
+  .phase-navy{border-color:var(--navy); background:rgba(22,35,58,0.04);}
+  .phase-navy .phase-title-s{color:var(--navy);}
+  .phase-navy .phase-timing{background:rgba(22,35,58,0.1); color:var(--navy);}
+
+  .phase-sage-s{border-color:var(--sage); background:var(--sage-soft);}
+  .phase-sage-s .phase-title-s{color:var(--sage);}
+  .phase-sage-s .phase-timing{background:rgba(94,125,99,0.15); color:var(--sage);}
+
+  .phase-mustard-s{border-color:var(--mustard-dark); background:rgba(217,164,65,0.08);}
+  .phase-mustard-s .phase-title-s{color:var(--mustard-dark);}
+  .phase-mustard-s .phase-timing{background:rgba(217,164,65,0.15); color:var(--mustard-dark);}
+
+  .phase-orange-s{border-color:#C0533B; background:rgba(192,83,59,0.05);}
+  .phase-orange-s .phase-title-s{color:#C0533B;}
+  .phase-orange-s .phase-timing{background:rgba(192,83,59,0.12); color:#C0533B;}
+
+  /* ===== Personalized questions in candidate cards ===== */
+  .pq-block{
+    border-top:1px solid var(--line);
+    padding-top:12px;
+    margin-top:2px;
+    margin-bottom:14px;
+  }
+  .pq-block .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--mustard-dark);
+    margin-bottom:8px;
+    display:block;
+  }
+  .pq-items{list-style:none; display:flex; flex-direction:column; gap:6px;}
+  .pq-items li{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    background:var(--paper);
+    padding:7px 10px;
+    border-radius:4px;
+    line-height:1.5;
+  }
+  .pq-n{
+    min-width:18px; height:18px;
+    border-radius:50%;
+    background:var(--navy-solid);
+    color:#FBF7EC;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    margin-top:1px;
+  }
+
+  /* ===== Shortlist section ===== */
+  .sl-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:24px; margin-top:32px;}
+  .sl-card{background:var(--white); border:1.5px solid var(--line); border-radius:14px; padding:24px 26px; display:flex; flex-direction:column; gap:18px;}
+  .sl-card-head{display:flex; align-items:flex-start; gap:14px;}
+  .sl-avatar{width:44px; height:44px; border-radius:50%; background:var(--navy); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .sl-name{font-family:'Fraunces',serif; font-weight:600; font-size:17px; color:var(--navy); line-height:1.25;}
+  .sl-role{font-size:12px; color:var(--ink-soft); margin-top:3px; line-height:1.4;}
+  .sl-badges{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;}
+  .sl-match{font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:var(--sage); background:var(--sage-soft); padding:2px 8px; border-radius:20px;}
+  .sl-criteria{display:flex; flex-direction:column; gap:10px;}
+  .sl-row{display:grid; grid-template-columns:160px 1fr; gap:8px; align-items:start; font-size:13.5px; line-height:1.5;}
+  .sl-label{color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:500; padding-top:2px;}
+  .sl-val{color:var(--ink); font-weight:500;}
+  .sl-val strong{color:var(--navy);}
+  .sl-pill{display:inline-block; font-size:11px; font-family:'IBM Plex Mono',monospace; padding:1px 7px; border-radius:20px; font-weight:600; margin-right:4px;}
+  .pill-green{background:#D4ECD8; color:#2E6B3A;}
+  .pill-blue{background:#D5E6F5; color:#1B4D86;}
+  .pill-amber{background:#FCF0D5; color:#8B5A00;}
+  .pill-red{background:#FAE0DF; color:#A02020;}
+  .sl-divider{height:1px; background:var(--line); margin:2px 0;}
+  @media(max-width:640px){.sl-grid{grid-template-columns:1fr;} .sl-row{grid-template-columns:1fr; gap:2px;} .sl-label{color:var(--mustard-dark);}}
+
+  /* ===== Risk block ===== */
+  .risk-block{border-top:1px solid #F0CCCC; padding-top:12px; margin-top:2px; margin-bottom:14px;}
+  .risk-block .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:#A02020; margin-bottom:8px; display:block;}
+  .risk-block .pq-items li{background:#FDF2F2;}
+  .risk-n{background:#C0392B !important;}
+
+  /* ===== Recommendation block ===== */
+  .rec-block{border:1.5px solid var(--sage); border-radius:8px; padding:18px 20px; margin-top:18px; background:#F4FAF5;}
+  .rec-block .rec-header{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .rec-badge{font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; background:var(--sage); color:#fff; padding:3px 10px; border-radius:20px;}
+  .rec-to{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-left:auto;}
+  .rec-block p{font-size:13.5px; color:#2D3D30; line-height:1.65;}
+  .rec-block strong{color:var(--navy);}
+
+  /* ===== Candidate Funnel ===== */
+  .funnel-note{background:rgba(217,164,65,0.10); border:1px solid rgba(217,164,65,0.45); border-radius:6px; padding:14px 20px; margin-bottom:40px; font-size:13.5px; color:var(--ink-soft); line-height:1.65; display:flex; gap:12px; align-items:flex-start; max-width:680px;}
+  .funnel-note::before{content:"⚠"; font-size:15px; color:var(--mustard-dark); flex-shrink:0; margin-top:1px;}
+  .funnel-wrap{display:flex; flex-direction:column; align-items:center; gap:0; width:100%;}
+  .funnel-step{display:flex; flex-direction:column; align-items:center; width:100%; min-width:min(420px, 100%);}
+  .funnel-bar{width:100%; border-radius:6px; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .funnel-left{display:flex; align-items:center; gap:16px;}
+  .funnel-num{font-family:'Fraunces',serif; font-size:36px; font-weight:700; line-height:1; min-width:48px; color:#fff;}
+  .funnel-label{font-size:14px; font-weight:600; color:rgba(255,255,255,0.95);}
+  .funnel-sublabel{font-size:11.5px; color:rgba(255,255,255,0.50); margin-top:2px; font-family:'IBM Plex Mono',monospace; letter-spacing:.02em;}
+  .funnel-pct{font-family:'Fraunces',serif; font-size:20px; font-weight:600; color:rgba(255,255,255,0.32); flex-shrink:0;}
+  .funnel-arrow{width:0; height:0; border-left:18px solid transparent; border-right:18px solid transparent;}
+  .f1{background:#16233A;} .f2{background:#1D2F4A;} .f3{background:#1A3D5A;} .f4{background:#C0892A;} .f5{background:#A87020;} .f6{background:#5E7D63;} .f7{background:#3A5C40;}
+  .fa1{border-top:11px solid #16233A;} .fa2{border-top:11px solid #1D2F4A;} .fa3{border-top:11px solid #1A3D5A;} .fa4{border-top:11px solid #C0892A;} .fa5{border-top:11px solid #A87020;} .fa6{border-top:11px solid #5E7D63;}
+  @media(max-width:600px){.funnel-num{font-size:28px; min-width:38px;} .funnel-label{font-size:13px;} .funnel-sublabel{display:none;} .funnel-pct{font-size:16px;} .funnel-bar{padding:12px 14px;}}
+</style>
+</head>
+<body>
+
+<header class="filebar">
+  <span class="tag">СПРАВА № 004 · GRAPHIC DESIGNER (MIDDLE)</span>
+  <span class="status"><span class="dot"></span> Статус: активний пошук, 3-й тиждень</span>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Pet-проєкт · розбір закриття вакансії</p>
+  <h1>Як я знайшла і відібрала кандидатів на Graphic Designer (Middle)</h1>
+  <p class="lead">Показую весь шлях рекрутерки від заявки замовника до шортліста: як я прочитала бриф, сама сформулювала вакансію і кого знайшла на Djinni та LinkedIn. Дані в проєкті демонстраційні.</p>
+</section>
+
+<section id="intake">
+  <p class="eyebrow">Крок 01</p>
+  <h2>Intake Meeting</h2>
+  <p class="subhead">Заявка від хайрингової менеджерки — з неї я витягнула вимоги та сформулювала текст вакансії.</p>
+
+  <div class="intake">
+    <div class="intake-grid">
+      <div class="field"><div class="k">Замовниця</div><div class="v">Марина Л., Head of Marketing</div></div>
+      <div class="field"><div class="k">Департамент</div><div class="v">Маркетингова команда</div></div>
+      <div class="field"><div class="k">Дата заявки</div><div class="v">14 червня 2026</div></div>
+      <div class="field"><div class="k">Грейд</div><div class="v">Middle, від 2 років досвіду</div></div>
+      <div class="field"><div class="k">Формат</div><div class="v">Віддалено, full-time</div></div>
+      <div class="field"><div class="k">Часовий пояс</div><div class="v">EU або US, бажано</div></div>
+    </div>
+    <div class="intake-note">
+      <div class="k">Коментар замовниці</div>
+      <p>«Шукаємо Middle Graphic Designer у маркетингову команду. Робота повністю віддалена, full-time, бажано, щоб людина могла працювати за європейським або американським часовим поясом. Потрібен дизайнер з досвідом від 2 років, який впевнено працює в Figma, Photoshop та Illustrator. Основні завдання — робити рекламні креативи, банери для сайту, матеріали для соцмереж, e-mail-розсилок і презентації для sales. Важливо гарне портфоліо, розуміння композиції, типографіки та досвід створення digital-креативів. Англійська — від B1. Буде чудово, якщо є досвід з After Effects, брендингом, роботи в IT/SaaS та використання AI-інструментів.»</p>
+    </div>
+  </div>
+</section>
+
+<section id="vacancy">
+  <p class="eyebrow">Крок 02</p>
+  <h2>Job Description</h2>
+  <p class="subhead">На основі заявки я написала повний текст вакансії для Djinni та LinkedIn — з усіма деталями, які реально важливі замовниці.</p>
+
+  <div class="vacancy-card">
+    <div class="vacancy-top">
+      <div>
+        <span class="v-badge">ВІДКРИТА · ID-2026-004</span>
+        <h3>Graphic Designer (Middle)</h3>
+      </div>
+    </div>
+    <div class="vacancy-meta">
+      <span>◆ Remote</span>
+      <span>◆ Full-time</span>
+      <span>◆ Маркетингова команда</span>
+      <span>◆ Англійська B1+</span>
+    </div>
+
+    <p class="vacancy-intro">🚀 <strong>Про компанію.</strong> Шукаємо Graphic Designer (Middle) у команду міжнародної компанії X, яка розробляє платформу для автоматизації маркетингу малого та середнього бізнесу. Компанія працює з клієнтами з Європи та Північної Америки. Маркетингова команда розширюється і шукає графічного дизайнера для створення візуальних матеріалів для digital-каналів.</p>
+
+    <div class="vacancy-body">
+      <div>
+        <h4>📋 Чим доведеться займатися</h4>
+        <ul>
+          <li>Створювати креативи для рекламних кампаній (Google Ads, Meta Ads, LinkedIn Ads)</li>
+          <li>Розробляти банери для сайту та лендингів</li>
+          <li>Оформлювати публікації для соціальних мереж</li>
+          <li>Створювати презентації для відділу продажів</li>
+          <li>Розробляти e-mail банери та маркетингові матеріали</li>
+          <li>Готувати макети для друку (за потреби)</li>
+          <li>Працювати за брендбуком і підтримувати єдиний візуальний стиль компанії</li>
+          <li>Взаємодіяти з маркетологами, копірайтерами та Product Designer</li>
+        </ul>
+      </div>
+      <div>
+        <h4>🔑 Ми очікуємо</h4>
+        <ul>
+          <li>2+ роки комерційного досвіду графічним дизайнером</li>
+          <li>Впевнене володіння Adobe Photoshop та Adobe Illustrator</li>
+          <li>Досвід роботи у Figma</li>
+          <li>Актуальне портфоліо</li>
+          <li>Розуміння композиції, типографіки та теорії кольору</li>
+          <li>Досвід створення digital-креативів для реклами</li>
+          <li>Досвід підготовки матеріалів для соціальних мереж</li>
+          <li>Досвід використання AI-інструментів (ChatGPT, Adobe Firefly, Midjourney та ін.)</li>
+          <li>Англійська мова — B1+</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vacancy-extra">
+      <div>
+        <h4>➕ Буде перевагою</h4>
+        <ul>
+          <li>Досвід роботи з Motion Design (After Effects)</li>
+          <li>Навички базової анімації</li>
+          <li>Досвід роботи в IT або SaaS-компаніях</li>
+          <li>Досвід розробки фірмового стилю</li>
+        </ul>
+      </div>
+      <div>
+        <h4>🙌 Soft skills</h4>
+        <ul>
+          <li>Уважність до деталей</li>
+          <li>Гарні навички комунікації</li>
+          <li>Вміння працювати з дедлайнами</li>
+          <li>Готовність сприймати зворотний зв'язок</li>
+          <li>Самостійність та відповідальність</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="offer-box">
+      <div class="k">🎁 Ми пропонуємо</div>
+      <ul>
+        <li>Remote формат роботи</li>
+        <li>22 дні оплачуваної відпустки</li>
+        <li>20 днів оплачуваних лікарняних</li>
+        <li>Медичне страхування</li>
+        <li>Конкурентна оплата без обмежень і затримок: фіксована ставка з переглядом у майбутньому</li>
+        <li>Навчання та розвиток: доступ до курсів, конференцій та внутрішнього менторства</li>
+        <li>Цікаві проєкти та інновації: прокачаєш навички на цікавих проєктах і нових нішах, а також реалізуєш креативні ідеї</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sourcing">
+  <p class="eyebrow">Крок 03</p>
+  <h2>Sourcing Strategy</h2>
+  <p class="subhead">Де і як я шукала кандидатів — платформи, ключові слова та інструменти пошуку.</p>
+
+  <p style="font-size:15px; color:var(--ink-soft); margin-bottom:28px; max-width:66ch; line-height:1.7;">Основними майданчиками для пошуку стали <strong style="color:var(--ink)">Djinni</strong> та <strong style="color:var(--ink)">LinkedIn</strong> — там найбільша база IT- та digital-фахівців регіону, зручні фільтри й активна аудиторія кандидатів. Djinni вирізняється локальним фокусом і відкритістю кандидатів, LinkedIn — доступом до тих, хто не розміщує резюме на job-бордах.</p>
+
+  <p style="font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--mustard-dark); margin-bottom:14px;">Ключові слова для пошуку</p>
+  <div class="kw-cloud">
+    <span class="kw-chip kw-chip-role">Graphic Designer</span>
+    <span class="kw-chip kw-chip-role">Middle Graphic Designer</span>
+    <span class="kw-chip kw-chip-role">Brand Designer</span>
+    <span class="kw-chip kw-chip-role">Visual Designer</span>
+    <span class="kw-chip kw-chip-tool">Figma</span>
+    <span class="kw-chip kw-chip-tool">Adobe Creative Suite</span>
+    <span class="kw-chip kw-chip-tool">Adobe Photoshop</span>
+    <span class="kw-chip kw-chip-tool">Adobe Illustrator</span>
+    <span class="kw-chip kw-chip-brand">Branding</span>
+    <span class="kw-chip kw-chip-brand">Brand Identity</span>
+    <span class="kw-chip kw-chip-brand">Logo Design</span>
+    <span class="kw-chip kw-chip-brand">Banner Design</span>
+    <span class="kw-chip kw-chip-brand">Web Banners</span>
+    <span class="kw-chip kw-chip-tool">After Effects</span>
+  </div>
+
+  <div class="platform-grid-s">
+    <div class="platform-card-s">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div class="platform-logo-s" style="background:#1A1A1A; margin-bottom:0;">DJ</div>
+        <div>
+          <div class="platform-name-s" style="margin-bottom:1px;">Djinni</div>
+          <div class="platform-url-s" style="margin-bottom:0;">djinni.co</div>
+        </div>
+      </div>
+      <ul class="platform-tips">
+        <li>Використовуйте <strong>2–3 ключових слова</strong> у пошуку — більше знижує релевантність</li>
+        <li>Застосовуйте фільтри: спеціалізація, рівень досвіду, тип зайнятості, локація</li>
+        <li>Позначайте кандидатів у «Обрані» для зручного порівняння</li>
+        <li>Пишіть персоналізоване повідомлення — шаблонні розсилки ігноруються</li>
+      </ul>
+    </div>
+    <div class="platform-card-s">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div class="platform-logo-s" style="background:#0A66C2; font-size:13px; letter-spacing:0; margin-bottom:0;">in</div>
+        <div>
+          <div class="platform-name-s" style="margin-bottom:1px;">LinkedIn</div>
+          <div class="platform-url-s" style="margin-bottom:0;">linkedin.com</div>
+        </div>
+      </div>
+      <ul class="platform-tips">
+        <li>Використовуйте <strong>булевий пошук</strong> для точного охоплення потрібних профілів</li>
+        <li>Фільтруйте за локацією, індустрією, рівнем досвіду та навичками</li>
+        <li>Recruiter Lite / InMail для прямого виходу на кандидата</li>
+        <li>Переглядайте «Схожі профілі» для розширення воронки</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bool-wrap">
+    <div class="bool-label-s">Приклади булевого пошуку для LinkedIn</div>
+    <div class="bool-code">
+      <span class="bcmt">// Пошук за посадою та інструментами</span><br>
+      (<span class="bstr">"Graphic Designer"</span> <span class="bop">OR</span> <span class="bstr">"Brand Designer"</span> <span class="bop">OR</span> <span class="bstr">"Visual Designer"</span>)<br>
+      <span class="bop">AND</span> (<span class="bkw">Figma</span> <span class="bop">OR</span> <span class="bkw">Photoshop</span> <span class="bop">OR</span> <span class="bstr">"Adobe Illustrator"</span>)<br><br>
+      <span class="bcmt">// Фокус на брендингу та айдентиці</span><br>
+      (<span class="bstr">"Graphic Designer"</span> <span class="bop">OR</span> <span class="bstr">"Brand Designer"</span>)<br>
+      <span class="bop">AND</span> (<span class="bkw">Branding</span> <span class="bop">OR</span> <span class="bstr">"Brand Identity"</span> <span class="bop">OR</span> <span class="bstr">"Logo Design"</span>)<br>
+      <span class="bop">NOT</span> <span class="bstr">"UX Designer"</span>
+    </div>
+  </div>
+</section>
+
+<section id="candidates">
+  <p class="eyebrow">Крок 04</p>
+  <h2>Кандидати, яких я знайшла</h2>
+  <p class="subhead">Картки — з моєї картотеки пошуку: джерело, ключові скіли та коротке обґрунтування, чому я обрала саме цю людину. Гортайте праворуч →</p>
+
+  <div class="carousel-wrap">
+    <div class="carousel-controls">
+      <span class="count mono">10 карток · Djinni</span>
+      <div class="arrows">
+        <button class="arrow-btn" id="prevBtn" aria-label="Попередня картка">‹</button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Наступна картка">›</button>
+      </div>
+    </div>
+
+    <div class="carousel" id="carousel">
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 01</span>
+        <div class="card-top">
+          <div class="avatar">CD</div>
+          <div>
+            <div class="card-name">Кандидатка (ім'я — після відгуку)</div>
+            <div class="card-role">Creative Designer / Art Director · Budapest, Угорщина</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">81% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Branding & Identity</span>
+          <span class="skill-tag">Packaging Design</span>
+          <span class="skill-tag">Print Design</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          8+ років у маркетингових агенціях, у портфоліо великі бренди на кшталт Pepsi, Lay's, Lenovo, Lipton — впевнено закриє не тільки digital-креативи, а й пакет/друк. Розглядає remote по EU, збігається із нашим форматом.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>У вашому портфоліо — Pepsi, Lay’s, Lenovo. Як адаптували візуальну мову глобального бренду до локальних ринків або кампаній?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Багато принту і пакування — нам потрібен більше digital</li>
+            <li><span class="pq-n risk-n">!</span>Живе в Будапешті — потрібно уточнити робочий час</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 01.07 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 02</span>
+        <div class="card-top">
+          <div class="avatar">SD</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Senior Graphic Designer · Krakow, Польща</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">85% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Adobe InDesign</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Branding & Identity</span>
+          <span class="skill-tag">Logo Design</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          10+ років у брендинговому агентстві, розробляла логотипи та айдентику для десятків індустрій — від ресторанів до юрфірм. Досвід з українськими та закордонними клієнтами закриває пункт «розробка фірмового стилю» з наших переваг.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Після 10+ років у брендинговому агентстві — що найважливіше для вас у переході до продуктової IT-компанії?</li>
+            <li><span class="pq-n">2</span>Розкажіть про айдентику, яку розробляли з нуля — як виглядав процес від брифу до фінального гайдлайну?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Мабуть, хоче бути лідом, а не звичайним дизайнером</li>
+            <li><span class="pq-n risk-n">!</span>Зарплата, швидше за всередні по ринку</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 26.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 03</span>
+        <div class="card-top">
+          <div class="avatar">АР</div>
+          <div>
+            <div class="card-name">Артур</div>
+            <div class="card-role">Graphic Designer · Польща, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-linkedin">LinkedIn</span>
+          <span class="match">83% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Banner Design</span>
+          <span class="skill-tag">Social Media Design</span>
+          <span class="skill-tag">After Effects</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          З 2016 року фрилансить із рекламними агенціями: банери, флаєри, постери, лендинги, логотипи — рівно те, що потрібно для наших digital-каналів. Плюс After Effects закриває «буде перевагою» по моушну.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Ви фрилансите з 2016 року — як переходите від самостійної організації роботи до командного ритму з дедлайнами та дизайн-рев'ю?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Довго на фрилансі — може бути важко в команді</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Знайшла в LinkedIn</span>
+          <span>Опубл. 29.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 04</span>
+        <div class="card-top">
+          <div class="avatar">GD</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Graphic Designer · Krakow, Польща, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-linkedin">LinkedIn</span>
+          <span class="match">88% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Branding & Identity</span>
+          <span class="skill-tag">AI-інструменти</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          4 роки в digital-маркетингу: 1000+ візуалів і 250+ відео-асетів у портфоліо, досвід SMM-графіки та тендерних презентацій. Активно вбудовує AI-інструменти в роботу — окремий пункт із наших вимог.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Ви активно використовуєте AI-інструменти — де вони дають найбільший ефект і де є ризики, на які звертаєте увагу?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Англійська слаба</li>
+            <li><span class="pq-n risk-n">!</span>Дуже покладається на AI — не зрозуміла, що буде без нього</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Знайшла в LinkedIn</span>
+          <span>Опубл. 20.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 05</span>
+        <div class="card-top">
+          <div class="avatar">SB</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Graphic Designer, B2B/SaaS · Warsaw, Польща</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">90% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Logo Design</span>
+          <span class="skill-tag">Presentation Design</span>
+          <span class="skill-tag">Infographic</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          4 роки робить pitch decks, брендинг і маркетингові матеріали саме для B2B/SaaS-компаній з 15+ країн — прямий збіг із бонусним пунктом «досвід в IT/SaaS» і сильна база для презентацій відділу продажів.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Розкажіть про презентацію, якою пишаєтесь найбільше — яке завдання стояло і як ви його вирішили?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Робила в основному pitch decks — не ясно, як вона з іншими задачами</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 17.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 06</span>
+        <div class="card-top">
+          <div class="avatar">WD</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Senior Web/Graphic Designer · Польща, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">86% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Web Design</span>
+          <span class="skill-tag">Branding & Marketing</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          4 роки на стику веб- і графічного дизайну: власноруч зібраний Shopify-сайт, банери, соцмережі та рекламні кампанії. Response rate 100% на Djinni — гарний сигнал щодо комунікації.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Ви поєднуєте веб- і графічний дизайн — де хочете сфокусуватися на новому місці? Як розставите пріоритети?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Займається і вебом — може хотіти веб-позицію</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 14.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 07</span>
+        <div class="card-top">
+          <div class="avatar">GI</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Graphic Designer / Illustrator · Rijeka, Хорватія, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">80% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Procreate</span>
+          <span class="skill-tag">Icon & Logo Design</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          6+ років ілюструє й малює іконки та лого для web і mobile, є кейс із приростом engagement на 50%. Додає в команду навичку, якої бракує іншим — авторську ілюстрацію для соцмереж і банерів.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Основний фокус — ілюстрація та іконки. Наскільки швидко адаптуєтесь до широкого спектру: банери, соцмережі, рекламні креативи?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Ілюстратор за душею — не впевнена, що підходить для наших задач</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 08.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 08</span>
+        <div class="card-top">
+          <div class="avatar">MB</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Graphic Designer · Bucharest, Румунія, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">84% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Brand Identity</span>
+          <span class="skill-tag">Poster Design</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          2 роки поєднує маркетингове мислення з дизайном: адаптує один візуал під сайт, Instagram, LinkedIn і рекламу так, щоб стиль лишався єдиним. Англійська C1 — із запасом.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>Ви поєднуєте маркетингове мислення з дизайном — як це виглядає на практиці? Чи впливаєте на стратегію чи виконуєте готові ТЗ?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Лише 2 роки — найменше досвіду з усіх</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 03.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 09</span>
+        <div class="card-top">
+          <div class="avatar">MD</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Graphic Designer, 10+ років · Польща, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">82% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">After Effects</span>
+          <span class="skill-tag">Motion Design</span>
+          <span class="skill-tag">Brand Design</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          10+ років у брендингу й типографіці, окремо — 5 років моушну в After Effects: анімовані презентації та футаж. Робила матеріали для конференцій і вебінарів — прямо в точку для наших sales-презентацій.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>10+ років у брендингу та типографіці — як залишаєтесь актуальним у галузі, де тренди змінюються кожні 2–3 роки?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Зарплата швидше за бюджет</li>
+            <li><span class="pq-n risk-n">!</span>Швидше за все хоче ліда або creative director</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 01.06 → сьогодні</span>
+        </div>
+      </article>
+
+      <article class="candidate-card">
+        <span class="file-tab">№ 10</span>
+        <div class="card-top">
+          <div class="avatar">BI</div>
+          <div>
+            <div class="card-name">Кандидат(ка) (ім'я — після відгуку)</div>
+            <div class="card-role">Графічний дизайнер, branding · Румунія, remote</div>
+          </div>
+        </div>
+        <div class="source-row">
+          <span class="source-badge source-djinni">Djinni</span>
+          <span class="match">88% match</span>
+        </div>
+        <div class="skills">
+          <span class="skill-tag">Adobe Photoshop</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Brand Identity</span>
+          <span class="skill-tag">Banner Design</span>
+        </div>
+        <div class="why">
+          <span class="k">Чому обрала</span>
+          6 років у брендингу, у портфоліо — Monobank та інші великі проєкти. Останні 2 роки фокус саме на візуальних системах і фірмовому стилі, плюс досвід викладання — означає, що вміє чітко пояснювати рішення команді.
+        </div>
+        <div class="pq-block">
+          <span class="k">Персоналізовані питання</span>
+          <ul class="pq-items">
+            <li><span class="pq-n">1</span>У вас є досвід викладання — як це вплинуло на ваш підхід до пояснення рішень команді та стейкхолдерам?</li>
+          </ul>
+        </div>
+        <div class="risk-block">
+          <span class="k">⚠ Ризики</span>
+          <ul class="pq-items">
+            <li><span class="pq-n risk-n">!</span>Брендинг і системи — щоденна графіка може бути нецікавою</li>
+            <li><span class="pq-n risk-n">!</span>Румунія — треба уточнити формат співпраці</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="stage"><span class="dot"></span> Написала в Djinni</span>
+          <span>Опубл. 19.05 → сьогодні</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section id="outreach">
+  <p class="eyebrow">Крок 05</p>
+  <h2>Вступне повідомлення кандидатам</h2>
+  <p class="subhead">Такий текст я надсилаю в Djinni, коли відкриваю контакти кандидата — коротко представляюсь, пояснюю суть вакансії та компанію, і одразу зрозуміло, навіщо пишу.</p>
+
+  <div class="message-card">
+    <div class="message-top">
+      <div class="avatar">П</div>
+      <div>
+        <div class="card-name">Поліна</div>
+        <div class="card-role">Рекрутерка, компанія X</div>
+      </div>
+      <span class="message-channel">Djinni · повідомлення кандидату</span>
+    </div>
+    <p class="message-body">Добрий день! Мене звати Поліна. Я рекрутер компанії "X". Зараз у нас відкрита вакансія "Graphic Designer (Middle)". Наша команда розробляє платформу для автоматизації маркетингу малого та середнього бізнесу. Компанія працює з клієнтами з Європи та Північної Америки. Маркетингова команда розширюється і шукає графічного дизайнера для створення візуальних матеріалів для digital-каналів. Буду дуже рада, якщо наша вакансія вас зацікавить та ви відкриєте контакти для продовження спілкування. Гарного дня!</p>
+    <div class="message-meta">
+      <span>Надіслано 10 кандидатам</span>
+      <span>Середній час відповіді: 6 год.</span>
+    </div>
+  </div>
+</section>
+
+<section id="interview">
+  <p class="eyebrow">Крок 07</p>
+  <h2>Screening Plan</h2>
+  <p class="subhead">Структура скринінгового інтерв'ю з кандидатом — сценарій і питання по кожному блоку.</p>
+
+  <div class="interview-script">
+    <span class="k">📣 Вступне слово</span>
+    <p>«Добрий день, [Ім'я]! Мене звати Поліна, я рекрутерка компанії X. Дякую, що знайшли час для розмови. Наше інтерв'ю займе близько 30 хвилин. Спочатку коротко розповім про компанію та вакансію, потім попрошу розповісти про ваш досвід, обговоримо проєкти та очікування від нової роботи. Після цього — з радістю відповім на ваші запитання.»</p>
+  </div>
+
+  <div class="phase-block phase-navy">
+    <div class="phase-title-s">1. Про компанію та вакансію <span class="phase-timing">2–3 хв</span></div>
+    <ul class="phase-q">
+      <li>Короткий розповідь про компанію, команду і контекст вакансії</li>
+      <li>Опис основних задач і очікувань від кандидата</li>
+    </ul>
+  </div>
+
+  <div class="phase-block phase-sage-s">
+    <div class="phase-title-s">2. Загальний досвід і поточна зайнятість <span class="phase-timing">4–5 хв</span></div>
+    <ul class="phase-q">
+      <li>Як давно ви працюєте у сфері дизайну?</li>
+      <li>Розкажіть про поточне або останнє місце роботи — чим ви там займалися?</li>
+      <li>Що робите зараз: працюєте в компанії, у пошуку чи на фрилансі?</li>
+    </ul>
+  </div>
+
+  <div class="phase-block phase-mustard-s">
+    <div class="phase-title-s">3. Робочий процес <span class="phase-timing">5–6 хв</span></div>
+    <ul class="phase-q">
+      <li>З чого починаєте роботу над новою задачею чи проєктом?</li>
+      <li>Якими інструментами користуєтеся найчастіше?</li>
+      <li>Як у вашій команді розподіляються задачі між дизайнерами?</li>
+      <li>Як побудована комунікація з колегами та іншими відділами?</li>
+    </ul>
+  </div>
+
+  <div class="phase-block phase-orange-s">
+    <div class="phase-title-s">4. Портфоліо і проєкти <span class="phase-timing">7–8 хв</span></div>
+    <ul class="phase-q">
+      <li>Розкажіть про один із ваших улюблених проєктів у портфоліо — що це за проєкт?</li>
+      <li>Яке завдання і цілі стояли? Що потрібно було вирішити або створити?</li>
+      <li>Як ви підходили до задачі — з чого почали, як шукали рішення?</li>
+      <li>Задоволені результатом? Чому?</li>
+      <li>Що б змінили або покращили в цьому проєкті зараз?</li>
+    </ul>
+  </div>
+
+  <div class="phase-block phase-mustard-s">
+    <div class="phase-title-s">5. Зворотний зв'язок, дедлайни, нестандартні ситуації <span class="phase-timing">5 хв</span></div>
+    <ul class="phase-q">
+      <li>Як ставитеся до критики своїх робіт? Чи був випадок, коли правки кардинально змінили проєкт?</li>
+      <li>Як працюєте в умовах жорстких дедлайнів? Що допомагає зберігати якість?</li>
+      <li>Що зробите, якщо колега не встигає виконати свою частину задачі вчасно, від якої залежить ваша робота?</li>
+      <li>Уявіть: поліграфія зробила неякісну продукцію незадовго до дедлайну. Як вчините? Як про це повідомите керівнику?</li>
+    </ul>
+  </div>
+
+  <div class="phase-block phase-navy">
+    <div class="phase-title-s">6. Мотивація та очікування <span class="phase-timing">4–5 хв</span></div>
+    <ul class="phase-q">
+      <li>Що стало причиною пошуку нової роботи?</li>
+      <li>Чого не вистачало на попередньому місці — у задачах, команді, умовах?</li>
+      <li>Що, навпаки, подобалося і хотілося б зберегти?</li>
+      <li>Де і як хочете розвиватися професійно найближчі 1–2 роки?</li>
+    </ul>
+  </div>
+
+  <div class="phase-block phase-sage-s">
+    <div class="phase-title-s">7. Організаційні питання та Q&amp;A <span class="phase-timing">3–4 хв</span></div>
+    <ul class="phase-q">
+      <li>Який формат роботи вам підходить — офіс, remote, гібрид?</li>
+      <li>Коли готові розпочати роботу?</li>
+      <li>Які ваші очікування щодо заробітної плати?</li>
+      <li>Чи є у вас запитання про компанію, команду чи вакансію?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="shortlist">
+  <p class="eyebrow">Крок 05</p>
+  <h2>Shortlist</h2>
+  <p class="subhead">5 кандидатів, яких я відібрала з 10 переглянутих — на основі відповідності вимогам, стеку та мотивації до переходу.</p>
+
+  <div class="sl-grid">
+
+    <!-- Кандидат 1: №02 — Senior Graphic Designer, Krakow -->
+    <div class="sl-card">
+      <div class="sl-card-head">
+        <div class="sl-avatar">SD</div>
+        <div>
+          <div class="sl-name">Senior Graphic Designer</div>
+          <div class="sl-role">Krakow, Польща · Djinni · №02</div>
+          <div class="sl-badges">
+            <span class="source-badge source-djinni">Djinni</span>
+            <span class="sl-match">85% match</span>
+          </div>
+        </div>
+      </div>
+      <div class="sl-divider"></div>
+      <div class="sl-criteria">
+        <div class="sl-row">
+          <span class="sl-label">Комерційний досвід</span>
+          <span class="sl-val"><strong>10+ років</strong> у брендинговому агентстві, логотипи та айдентика для десятків індустрій</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Tech stack</span>
+          <span class="sl-val">Figma · Adobe PS · AI · InDesign — повний набір, без прогалин</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Soft skills</span>
+          <span class="sl-val">Системна, увага до деталей, досвід із різними клієнтськими стилями</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Англійська</span>
+          <span class="sl-val"><span class="sl-pill pill-blue">B2 Upper-Int</span></span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Мотивація</span>
+          <span class="sl-val">Перехід in-house після агенції, стабільність і робота з одним продуктом</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Salary fit</span>
+          <span class="sl-val"><span class="sl-pill pill-green">✓ $1 800–2 200</span> — в межах бюджету</span>
+        </div>
+        <div class="sl-divider"></div>
+        <div class="sl-row">
+          <span class="sl-label">Ризики</span>
+          <span class="sl-val"><span class="sl-pill pill-red">!</span> 10+ років — хоче бути лідом, зарплата вища за бюджет, багато принту</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кандидат 2: №04 — Graphic Designer, Krakow, AI tools -->
+    <div class="sl-card">
+      <div class="sl-card-head">
+        <div class="sl-avatar">GD</div>
+        <div>
+          <div class="sl-name">Graphic Designer · AI tools</div>
+          <div class="sl-role">Krakow, Польща · LinkedIn · №04</div>
+          <div class="sl-badges">
+            <span class="source-badge source-linkedin">LinkedIn</span>
+            <span class="sl-match">88% match</span>
+          </div>
+        </div>
+      </div>
+      <div class="sl-divider"></div>
+      <div class="sl-criteria">
+        <div class="sl-row">
+          <span class="sl-label">Комерційний досвід</span>
+          <span class="sl-val"><strong>4 роки</strong> у digital-маркетингу, 1 000+ візуалів та 250+ відео-асетів у портфоліо</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Tech stack</span>
+          <span class="sl-val">Figma · PS · AI · Illustrator + Midjourney / Adobe Firefly</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Soft skills</span>
+          <span class="sl-val">Висока продуктивність, самоорганізація, адаптивність під будь-який обсяг</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Англійська</span>
+          <span class="sl-val"><span class="sl-pill pill-amber">B1 Intermediate</span></span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Мотивація</span>
+          <span class="sl-val">Зростання в стабільному IT-продукті, чіткі процеси та менторинг</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Salary fit</span>
+          <span class="sl-val"><span class="sl-pill pill-green">✓ $1 400–1 700</span> — нижня частина бюджету</span>
+        </div>
+        <div class="sl-divider"></div>
+        <div class="sl-row">
+          <span class="sl-label">Ризики</span>
+          <span class="sl-val"><span class="sl-pill pill-red">!</span> Англійська слаба, дуже покладається на AI, може потребувати підтримку</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кандидат 3: №05 — Graphic Designer B2B/SaaS, Warsaw -->
+    <div class="sl-card">
+      <div class="sl-card-head">
+        <div class="sl-avatar">SB</div>
+        <div>
+          <div class="sl-name">Graphic Designer · B2B/SaaS</div>
+          <div class="sl-role">Warsaw, Польща · Djinni · №05</div>
+          <div class="sl-badges">
+            <span class="source-badge source-djinni">Djinni</span>
+            <span class="sl-match">90% match</span>
+          </div>
+        </div>
+      </div>
+      <div class="sl-divider"></div>
+      <div class="sl-criteria">
+        <div class="sl-row">
+          <span class="sl-label">Комерційний досвід</span>
+          <span class="sl-val"><strong>4 роки</strong> у B2B/SaaS: pitch decks, брендинг і маркетинг-матеріали для клієнтів з 15+ країн</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Tech stack</span>
+          <span class="sl-val">Figma · AI · PS · Logo Design · Presentation · Infographic</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Soft skills</span>
+          <span class="sl-val">Комунікативна, data-driven підхід, крос-культурний досвід із міжнародними клієнтами</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Англійська</span>
+          <span class="sl-val"><span class="sl-pill pill-green">C1 Advanced</span></span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Мотивація</span>
+          <span class="sl-val">Продовження B2B-напрямку, in-house команда з чіткою структурою</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Salary fit</span>
+          <span class="sl-val"><span class="sl-pill pill-green">✓ $1 700–2 000</span> — в межах бюджету</span>
+        </div>
+        <div class="sl-divider"></div>
+        <div class="sl-row">
+          <span class="sl-label">Ризики</span>
+          <span class="sl-val"><span class="sl-pill pill-red">!</span> Робила в основному pitch decks, може очікувати тільки B2B-задачі</span>
+        </div>
+      </div>
+      <div class="rec-block">
+        <div class="rec-header">
+          <span class="rec-badge">✓ Рекомендую</span>
+          <span class="rec-to">для hiring manager</span>
+        </div>
+        <p>Recommendation to move forward. <strong>4 роки у B2B/SaaS</strong>, клієнти з 15+ країн — досвід повністю відповідає нашому digital-напрямку. Стек закритий: Figma, Adobe, інфографіка, презентації. <strong>Англійська C1</strong> — без питань. Комунікативна, працювала з міжнародними командами. Єдиний ризик — основний фокус на pitch decks, тому рекомендую уточнити на інтерв'ю, як вона працює з банерами і SMM-графікою.</p>
+      </div>
+    </div>
+
+    <!-- Кандидат 4: №06 — Senior Web/Graphic Designer, Poland -->
+    <div class="sl-card">
+      <div class="sl-card-head">
+        <div class="sl-avatar">WD</div>
+        <div>
+          <div class="sl-name">Senior Web/Graphic Designer</div>
+          <div class="sl-role">Польща, remote · Djinni · №06</div>
+          <div class="sl-badges">
+            <span class="source-badge source-djinni">Djinni</span>
+            <span class="sl-match">86% match</span>
+          </div>
+        </div>
+      </div>
+      <div class="sl-divider"></div>
+      <div class="sl-criteria">
+        <div class="sl-row">
+          <span class="sl-label">Комерційний досвід</span>
+          <span class="sl-val"><strong>4 роки</strong> на стику веб і графіки: банери, SMM, рекламні кампанії + власноруч зібраний Shopify-сайт</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Tech stack</span>
+          <span class="sl-val">Figma · PS · AI · Web Design · Branding & Marketing</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Soft skills</span>
+          <span class="sl-val">Ініціативна, відповідальна, 100% response rate — швидка та надійна комунікація</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Англійська</span>
+          <span class="sl-val"><span class="sl-pill pill-amber">B1–B2 Intermediate</span></span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Мотивація</span>
+          <span class="sl-val">Фокус на digital-задачах, стабільна команда, менше різнотипних клієнтів</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Salary fit</span>
+          <span class="sl-val"><span class="sl-pill pill-green">✓ $1 500–1 800</span> — в межах бюджету</span>
+        </div>
+        <div class="sl-divider"></div>
+        <div class="sl-row">
+          <span class="sl-label">Ризики</span>
+          <span class="sl-val"><span class="sl-pill pill-red">!</span> Займається і вебом, може хотіти веб-позицію, англійська не дуже сильна</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кандидат 5: №10 — Graphic Designer branding, Romania -->
+    <div class="sl-card">
+      <div class="sl-card-head">
+        <div class="sl-avatar">BI</div>
+        <div>
+          <div class="sl-name">Graphic Designer · Branding</div>
+          <div class="sl-role">Румунія, remote · Djinni · №10</div>
+          <div class="sl-badges">
+            <span class="source-badge source-djinni">Djinni</span>
+            <span class="sl-match">88% match</span>
+          </div>
+        </div>
+      </div>
+      <div class="sl-divider"></div>
+      <div class="sl-criteria">
+        <div class="sl-row">
+          <span class="sl-label">Комерційний досвід</span>
+          <span class="sl-val"><strong>6 років</strong> у брендингу, у портфоліо — Monobank та інші великі проєкти</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Tech stack</span>
+          <span class="sl-val">Figma · PS · AI · Brand Identity · Banner Design · Visual Systems</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Soft skills</span>
+          <span class="sl-val">Структурована, вміє чітко пояснювати рішення команді (досвід викладання)</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Англійська</span>
+          <span class="sl-val"><span class="sl-pill pill-blue">B2 Upper-Int</span></span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Мотивація</span>
+          <span class="sl-val">Розвиток у product branding та visual systems, довгострокова роль in-house</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">Salary fit</span>
+          <span class="sl-val"><span class="sl-pill pill-green">✓ $1 600–1 900</span> — в межах бюджету</span>
+        </div>
+        <div class="sl-divider"></div>
+        <div class="sl-row">
+          <span class="sl-label">Ризики</span>
+          <span class="sl-val"><span class="sl-pill pill-red">!</span> Займається брендингом, щоденна графіка може бути нецікавою, хоче бути лідом</span>
+        </div>
+      </div>
+      <div class="rec-block">
+        <div class="rec-header">
+          <span class="rec-badge">✓ Рекомендую</span>
+          <span class="rec-to">для hiring manager</span>
+        </div>
+        <p>Recommendation to move forward. <strong>6 років у брендингу</strong>, у портфоліо Monobank та інші великі проєкти — кандидатка знає, що таке висока планка. Повний стек: Figma, PS, AI, айдентика і банери. <strong>Англійська B2</strong> — достатньо. Структурована, вміє пояснювати рішення та працює з командою. Єдиний ризик — може шукати більш сеніорну роль, тому рекомендую уточнити очікування на першому інтерв'ю.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="funnel">
+  <p class="eyebrow">Умовний приклад</p>
+  <h2>Воронка кандидатів</h2>
+  <p class="subhead">Як виглядає типовий рекрутинговий процес від пошуку до оферу — від перегляду резюме до прийнятого кандидата.</p>
+
+  <div class="funnel-note">
+    Це умовна воронка — цифри вигадані як приклад для ілюстрації логіки підбору. У реальному процесі показники залежать від вакансії, платформи та якості вхідного потоку кандидатів.
+  </div>
+
+  <div class="funnel-wrap">
+
+    <div class="funnel-step" style="width:100%">
+      <div class="funnel-bar f1">
+        <div class="funnel-left">
+          <div class="funnel-num">30</div>
+          <div>
+            <div class="funnel-label">Знайдено кандидатів</div>
+            <div class="funnel-sublabel">переглянуто резюме на Djinni та LinkedIn</div>
+          </div>
+        </div>
+        <div class="funnel-pct">100%</div>
+      </div>
+    </div>
+    <div class="funnel-arrow fa1"></div>
+
+    <div class="funnel-step" style="width:86%">
+      <div class="funnel-bar f2">
+        <div class="funnel-left">
+          <div class="funnel-num">25</div>
+          <div>
+            <div class="funnel-label">Відповідають вимогам</div>
+            <div class="funnel-sublabel">підходять за стеком, досвідом та локацією</div>
+          </div>
+        </div>
+        <div class="funnel-pct">83%</div>
+      </div>
+    </div>
+    <div class="funnel-arrow fa2"></div>
+
+    <div class="funnel-step" style="width:70%">
+      <div class="funnel-bar f3">
+        <div class="funnel-left">
+          <div class="funnel-num">15</div>
+          <div>
+            <div class="funnel-label">Надіслано повідомлень</div>
+            <div class="funnel-sublabel">персоналізований аутрич через Djinni / LinkedIn</div>
+          </div>
+        </div>
+        <div class="funnel-pct">50%</div>
+      </div>
+    </div>
+    <div class="funnel-arrow fa3"></div>
+
+    <div class="funnel-step" style="width:56%">
+      <div class="funnel-bar f4">
+        <div class="funnel-left">
+          <div class="funnel-num">10</div>
+          <div>
+            <div class="funnel-label">Відповіли на аутрич</div>
+            <div class="funnel-sublabel">відкрили контакти або написали у відповідь</div>
+          </div>
+        </div>
+        <div class="funnel-pct">33%</div>
+      </div>
+    </div>
+    <div class="funnel-arrow fa4"></div>
+
+    <div class="funnel-step" style="width:42%">
+      <div class="funnel-bar f5">
+        <div class="funnel-left">
+          <div class="funnel-num">5</div>
+          <div>
+            <div class="funnel-label">У шортлісті</div>
+            <div class="funnel-sublabel">відібрані після скринінгу</div>
+          </div>
+        </div>
+        <div class="funnel-pct">17%</div>
+      </div>
+    </div>
+    <div class="funnel-arrow fa5"></div>
+
+    <div class="funnel-step" style="width:30%">
+      <div class="funnel-bar f6">
+        <div class="funnel-left">
+          <div class="funnel-num">2</div>
+          <div>
+            <div class="funnel-label">Рекомендовано до інтерв'ю</div>
+            <div class="funnel-sublabel">до технічного інтерв'ю з HM</div>
+          </div>
+        </div>
+        <div class="funnel-pct">7%</div>
+      </div>
+    </div>
+    <div class="funnel-arrow fa6"></div>
+
+    <div class="funnel-step" style="width:20%">
+      <div class="funnel-bar f7">
+        <div class="funnel-left">
+          <div class="funnel-num">1</div>
+          <div>
+            <div class="funnel-label">Офер прийнято</div>
+            <div class="funnel-sublabel">умовний результат</div>
+          </div>
+        </div>
+        <div class="funnel-pct">3%</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Pet-проєкт рекрутерки · дані вигадані · зроблено для демонстрації підходу до підбору</p>
+</footer>
+
+<script>
+  const carousel = document.getElementById('carousel');
+  const cards = carousel.querySelectorAll('.candidate-card');
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  cards.forEach((_, i) => {
+    const dot = document.createElement('span');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => scrollToCard(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = dotsWrap.querySelectorAll('span');
+
+  function scrollToCard(i){
+    const card = cards[i];
+    carousel.scrollTo({ left: card.offsetLeft - 34, behavior: 'smooth' });
+  }
+
+  function currentIndex(){
+    let closest = 0, minDist = Infinity;
+    cards.forEach((card, i) => {
+      const dist = Math.abs(card.offsetLeft - 34 - carousel.scrollLeft);
+      if (dist < minDist){ minDist = dist; closest = i; }
+    });
+    return closest;
+  }
+
+  function updateDots(){
+    const idx = currentIndex();
+    dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+  }
+
+  prevBtn.addEventListener('click', () => scrollToCard(Math.max(0, currentIndex() - 1)));
+  nextBtn.addEventListener('click', () => scrollToCard(Math.min(cards.length - 1, currentIndex() + 1)));
+  carousel.addEventListener('scroll', () => { window.requestAnimationFrame(updateDots); });
+</script>
+
+</body>
+</html>
